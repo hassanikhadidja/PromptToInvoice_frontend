@@ -12,9 +12,7 @@ import {
   createInvoiceIconColors,
   createInvoiceCustomStyles,
 } from "@/assets/dummyStyles";
-
-/* ---------- API BASE ---------- */
-const API_BASE = "http://localhost:4000";
+import { API_BASE } from "@/lib/apiBase";
 
 /* ---------- storage helpers (unchanged) ---------- */
 /* ----------------- frontend-only: normalize image URLs ----------------- */

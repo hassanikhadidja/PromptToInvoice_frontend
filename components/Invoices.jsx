@@ -10,8 +10,7 @@ import { useAuth } from "@/context/AuthContext";
 import { setNavState } from "@/lib/navState";
 import { friendlyNetworkError, readApiError } from "@/lib/apiError";
 import { notifyUnauthorized } from "@/lib/authSession";
-
-const API_BASE = "http://localhost:4000";
+import { API_BASE } from "@/lib/apiBase";
 
 /* ---------- helpers ---------- */
 /* ----------------- frontend-only: normalize image URLs ----------------- */

@@ -10,8 +10,7 @@ import {
 } from "react";
 import { friendlyNetworkError, readApiError } from "@/lib/apiError";
 import { AUTH_UNAUTHORIZED_EVENT } from "@/lib/authSession";
-
-const API_BASE = "http://localhost:4000";
+import { API_BASE } from "@/lib/apiBase";
 const TOKEN_KEY = "token";
 
 const AuthContext = createContext(null);

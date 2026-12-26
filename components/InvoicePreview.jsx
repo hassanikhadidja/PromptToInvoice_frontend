@@ -7,8 +7,7 @@ import { invoicePreviewStyles } from "@/assets/dummyStyles";
 import { getNavState, setNavState } from "@/lib/navState";
 import { friendlyNetworkError, readApiError } from "@/lib/apiError";
 import { notifyUnauthorized } from "@/lib/authSession";
-
-const API_BASE = "http://localhost:4000";
+import { API_BASE } from "@/lib/apiBase";
 const PROFILE_ENDPOINT = `${API_BASE}/api/businessProfile/me`;
 const INVOICE_ENDPOINT = (id) => `${API_BASE}/api/invoices/${id}`;
 
