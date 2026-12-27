@@ -3,13 +3,15 @@
 import React from 'react'
 import { useRouter } from 'next/navigation';
 import { heroStyles } from '@/assets/dummyStyles';
-import { SignedIn, SignedOut } from '@/context/AuthContext';
+import { SignedIn, SignedOut, useAuth } from '@/context/AuthContext';
+import { homePathForUser } from '@/lib/authRedirect';
 
 const Hero = () => {
   const router = useRouter();
+  const { user } = useAuth();
 
   const handleSignedInPrimary = () => {
-    router.push("/app/create-invoice");
+    router.push(user?.role === "admin" ? homePathForUser(user) : "/app/create-invoice");
   };
 
   const handleSignedOutPrimary = () => {

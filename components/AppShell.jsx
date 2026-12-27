@@ -5,13 +5,11 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { appShellStyles } from '@/assets/dummyStyles';
 import { useAuth } from '@/context/AuthContext';
-import { isAdminUser } from '@/lib/roles';
 
 const AppShell = ({ children }) => {
   const router = useRouter();
   const pathname = usePathname();
   const { signOut, user } = useAuth();
-  const admin = isAdminUser(user);
 
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -126,15 +124,6 @@ const AppShell = ({ children }) => {
     </svg>
   );
 
-  const UsersIcon = ({ className = "w-5 h-5" }) => (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-    </svg>
-  );
-
   const LogoutIcon = ({ className = "w-5 h-5" }) => (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
       <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -227,26 +216,18 @@ const AppShell = ({ children }) => {
 
               {/* for navigations */}
               <nav className={appShellStyles.nav}>
-                {admin ? (
-                  <SidebarLink to="/app/admin/users" icon={<UsersIcon />}>
-                    Users
-                  </SidebarLink>
-                ) : (
-                  <>
-                    <SidebarLink to="/app/dashboard" icon={<DashboardIcon />}>
-                      Dashboard
-                    </SidebarLink>
-                    <SidebarLink to="/app/invoices" icon={<InvoiceIcon />}>
-                      Invoices
-                    </SidebarLink>
-                    <SidebarLink to="/app/create-invoice" icon={<CreateIcon />}>
-                      Create Invoice
-                    </SidebarLink>
-                    <SidebarLink to="/app/business" icon={<ProfileIcon />}>
-                      Business Profile
-                    </SidebarLink>
-                  </>
-                )}
+                <SidebarLink to="/app/dashboard" icon={<DashboardIcon />}>
+                  Dashboard
+                </SidebarLink>
+                <SidebarLink to="/app/invoices" icon={<InvoiceIcon />}>
+                  Invoices
+                </SidebarLink>
+                <SidebarLink to="/app/create-invoice" icon={<CreateIcon />}>
+                  Create Invoice
+                </SidebarLink>
+                <SidebarLink to="/app/business" icon={<ProfileIcon />}>
+                  Business Profile
+                </SidebarLink>
               </nav>
             </div>
             <div className={appShellStyles.userSection}>
@@ -314,66 +295,50 @@ const AppShell = ({ children }) => {
             </div>
 
             <nav className={appShellStyles.mobileNav}>
-              {admin ? (
-                <Link
-                  onClick={() => setMobileOpen(false)}
-                  href="/app/admin/users"
-                  className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/admin/users")
-                      ? appShellStyles.mobileNavLinkActive
-                      : appShellStyles.mobileNavLinkInactive
-                    }`}
-                >
-                  {" "}
-                  <UsersIcon /> Users
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    onClick={() => setMobileOpen(false)}
-                    href="/app/dashboard"
-                    className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/dashboard")
-                        ? appShellStyles.mobileNavLinkActive
-                        : appShellStyles.mobileNavLinkInactive
-                      }`}
-                  >
-                    {" "}
-                    <DashboardIcon /> Dashboard
-                  </Link>
-                  <Link
-                    onClick={() => setMobileOpen(false)}
-                    href="/app/invoices"
-                    className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/invoices")
-                        ? appShellStyles.mobileNavLinkActive
-                        : appShellStyles.mobileNavLinkInactive
-                      }`}
-                  >
-                    {" "}
-                    <InvoiceIcon /> Invoices
-                  </Link>
-                  <Link
-                    onClick={() => setMobileOpen(false)}
-                    href="/app/create-invoice"
-                    className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/create-invoice")
-                        ? appShellStyles.mobileNavLinkActive
-                        : appShellStyles.mobileNavLinkInactive
-                      }`}
-                  >
-                    {" "}
-                    <CreateIcon /> Create Invoice
-                  </Link>
-                  <Link
-                    onClick={() => setMobileOpen(false)}
-                    href="/app/business"
-                    className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/business")
-                        ? appShellStyles.mobileNavLinkActive
-                        : appShellStyles.mobileNavLinkInactive
-                      }`}
-                  >
-                    {" "}
-                    <ProfileIcon /> Business Profile
-                  </Link>
-                </>
-              )}
+              <Link
+                onClick={() => setMobileOpen(false)}
+                href="/app/dashboard"
+                className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/dashboard")
+                    ? appShellStyles.mobileNavLinkActive
+                    : appShellStyles.mobileNavLinkInactive
+                  }`}
+              >
+                {" "}
+                <DashboardIcon /> Dashboard
+              </Link>
+              <Link
+                onClick={() => setMobileOpen(false)}
+                href="/app/invoices"
+                className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/invoices")
+                    ? appShellStyles.mobileNavLinkActive
+                    : appShellStyles.mobileNavLinkInactive
+                  }`}
+              >
+                {" "}
+                <InvoiceIcon /> Invoices
+              </Link>
+              <Link
+                onClick={() => setMobileOpen(false)}
+                href="/app/create-invoice"
+                className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/create-invoice")
+                    ? appShellStyles.mobileNavLinkActive
+                    : appShellStyles.mobileNavLinkInactive
+                  }`}
+              >
+                {" "}
+                <CreateIcon /> Create Invoice
+              </Link>
+              <Link
+                onClick={() => setMobileOpen(false)}
+                href="/app/business"
+                className={`${appShellStyles.mobileNavLink} ${isLinkActive("/app/business")
+                    ? appShellStyles.mobileNavLinkActive
+                    : appShellStyles.mobileNavLinkInactive
+                  }`}
+              >
+                {" "}
+                <ProfileIcon /> Business Profile
+              </Link>
             </nav>
             <div className={appShellStyles.mobileLogoutSection}>
               <button type="button" onClick={() => {
@@ -422,21 +387,19 @@ const AppShell = ({ children }) => {
                     </span>
                   </h2>
                   <p className={appShellStyles.welcomeSubtitle}>
-                      {admin ? "View all company owners" : "Ready to create invoice"}
+                      Ready to create invoice
                   </p>
                 </div>
               </div>
             </div>
 
             <div className={appShellStyles.headerActions}>
-          {!admin && (
           <button onClick={()=> router.push("/app/create-invoice")}
             className={appShellStyles.ctaButton}>
         <CreateIcon className={appShellStyles.ctaIcon}/>
          <span className='hidden xs:inline'>Create Invoice</span>
          <span className='xs:hidden'>Create</span>
           </button>
-          )}
 
           <div className={appShellStyles.userSectionDesktop}>
            <div className={appShellStyles.userInfo}>

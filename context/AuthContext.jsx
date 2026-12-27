@@ -220,6 +220,7 @@ export function AuthProvider({ children }) {
       isLoaded,
       authError,
       isSignedIn: Boolean(token && user),
+      isAdmin: user?.role === "admin",
       getToken,
       login,
       register,

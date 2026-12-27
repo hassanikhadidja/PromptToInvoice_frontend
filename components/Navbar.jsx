@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { navbarStyles } from '@/assets/dummyStyles';
 import { SignedOut, useAuth } from '@/context/AuthContext';
-import { homePathForUser } from '@/lib/roles';
+import { homePathForUser } from '@/lib/authRedirect';
 
 const Navbar = () => {
 
@@ -103,7 +103,7 @@ const Navbar = () => {
                             </SignedOut>
                             {isSignedIn && (
                                 <Link href={homePath} className={navbarStyles.signInButton}>
-                                    {user?.role === "admin" ? "Users" : "Dashboard"}
+                                    {user?.role === "admin" ? "Admin" : "Dashboard"}
                                 </Link>
                             )}
                         </div>
@@ -140,7 +140,7 @@ const Navbar = () => {
                         </SignedOut>
                         {isSignedIn && (
                             <Link href={homePath} className={navbarStyles.mobileSignIn}>
-                                {user?.role === "admin" ? "Users" : "Dashboard"}
+                                {user?.role === "admin" ? "Admin" : "Dashboard"}
                             </Link>
                         )}
                     </div>

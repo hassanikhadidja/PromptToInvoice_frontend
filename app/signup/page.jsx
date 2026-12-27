@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { loginStyles } from "@/assets/dummyStyles";
 import { useAuth } from "@/context/AuthContext";
-import { homePathForUser } from "@/lib/roles";
+import { homePathForUser } from "@/lib/authRedirect";
 
 const Signup = () => {
   const router = useRouter();

@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { loginStyles } from "@/assets/dummyStyles";
 import { useAuth } from "@/context/AuthContext";
-import { safeInternalPath } from "@/lib/authRedirect";
-import { homePathForUser, isAdminPath, isAdminUser } from "@/lib/roles";
+import { postLoginPath, safeInternalPath } from "@/lib/authRedirect";
 
 function LoginForm() {
   const router = useRouter();
@@ -17,16 +16,7 @@ function LoginForm() {
 
   useEffect(() => {
     if (isLoaded && isSignedIn) {
-      const home = homePathForUser(user);
-      if (isAdminUser(user) && !isAdminPath(redirectTo)) {
-        router.replace(home);
-        return;
-      }
-      if (!isAdminUser(user) && isAdminPath(redirectTo)) {
-        router.replace(home);
-        return;
-      }
-      router.replace(redirectTo);
+      router.replace(postLoginPath(user, redirectTo));
     }
   }, [isLoaded, isSignedIn, redirectTo, router, user]);
 
@@ -45,14 +35,7 @@ function LoginForm() {
     const result = await login(form);
     setSubmitting(false);
     if (result.ok) {
-      const home = homePathForUser(result.user);
-      if (isAdminUser(result.user) && !isAdminPath(redirectTo)) {
-        router.replace(home);
-      } else if (!isAdminUser(result.user) && isAdminPath(redirectTo)) {
-        router.replace(home);
-      } else {
-        router.replace(redirectTo);
-      }
+      router.replace(postLoginPath(result.user, redirectTo));
     } else {
       setError(result.error || "Login failed");
     }
