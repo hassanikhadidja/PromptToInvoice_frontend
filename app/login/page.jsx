@@ -6,19 +6,29 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { loginStyles } from "@/assets/dummyStyles";
 import { useAuth } from "@/context/AuthContext";
 import { safeInternalPath } from "@/lib/authRedirect";
+import { homePathForUser, isAdminPath, isAdminUser } from "@/lib/roles";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { login, isLoaded, isSignedIn } = useAuth();
+  const { login, isLoaded, isSignedIn, user } = useAuth();
 
   const redirectTo = safeInternalPath(searchParams.get("from"));
 
   useEffect(() => {
     if (isLoaded && isSignedIn) {
+      const home = homePathForUser(user);
+      if (isAdminUser(user) && !isAdminPath(redirectTo)) {
+        router.replace(home);
+        return;
+      }
+      if (!isAdminUser(user) && isAdminPath(redirectTo)) {
+        router.replace(home);
+        return;
+      }
       router.replace(redirectTo);
     }
-  }, [isLoaded, isSignedIn, redirectTo, router]);
+  }, [isLoaded, isSignedIn, redirectTo, router, user]);
 
   const [form, setForm] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -35,7 +45,14 @@ function LoginForm() {
     const result = await login(form);
     setSubmitting(false);
     if (result.ok) {
-      router.replace(redirectTo);
+      const home = homePathForUser(result.user);
+      if (isAdminUser(result.user) && !isAdminPath(redirectTo)) {
+        router.replace(home);
+      } else if (!isAdminUser(result.user) && isAdminPath(redirectTo)) {
+        router.replace(home);
+      } else {
+        router.replace(redirectTo);
+      }
     } else {
       setError(result.error || "Login failed");
     }

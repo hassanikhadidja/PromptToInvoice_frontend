@@ -5,13 +5,15 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { navbarStyles } from '@/assets/dummyStyles';
 import { SignedOut, useAuth } from '@/context/AuthContext';
+import { homePathForUser } from '@/lib/roles';
 
 const Navbar = () => {
 
     const [open, setOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
 
-    const { isSignedIn } = useAuth();
+    const { isSignedIn, user } = useAuth();
+    const homePath = homePathForUser(user);
 
     const router = useRouter();
     const profileRef = useRef(null);
@@ -25,10 +27,10 @@ const Navbar = () => {
                 pathname.startsWith('/auth') ||
                 pathname === "/"
             ) {
-                router.replace("/app/dashboard");
+                router.replace(homePath);
             }
         }
-    }, [isSignedIn, router]);
+    }, [isSignedIn, router, homePath]);
 
     useEffect(() => {
         function onDocClick(e) {
@@ -100,8 +102,8 @@ const Navbar = () => {
                                 </button>
                             </SignedOut>
                             {isSignedIn && (
-                                <Link href="/app/dashboard" className={navbarStyles.signInButton}>
-                                    Dashboard
+                                <Link href={homePath} className={navbarStyles.signInButton}>
+                                    {user?.role === "admin" ? "Users" : "Dashboard"}
                                 </Link>
                             )}
                         </div>
@@ -137,8 +139,8 @@ const Navbar = () => {
                             </button>
                         </SignedOut>
                         {isSignedIn && (
-                            <Link href="/app/dashboard" className={navbarStyles.mobileSignIn}>
-                                Dashboard
+                            <Link href={homePath} className={navbarStyles.mobileSignIn}>
+                                {user?.role === "admin" ? "Users" : "Dashboard"}
                             </Link>
                         )}
                     </div>

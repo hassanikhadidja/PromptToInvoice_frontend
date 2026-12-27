@@ -164,7 +164,7 @@ export function AuthProvider({ children }) {
           return { ok: false, error: data.message || "Registration failed. Please try again." };
         }
         applySession(data.token, data.user);
-        return { ok: true };
+        return { ok: true, user: data.user };
       } catch (err) {
         return { ok: false, error: friendlyNetworkError(err, "Cannot reach the server. Check that the backend is running, then try again.") };
       }
@@ -192,7 +192,7 @@ export function AuthProvider({ children }) {
           return { ok: false, error: data.message || "Login failed. Please try again." };
         }
         applySession(data.token, data.user);
-        return { ok: true };
+        return { ok: true, user: data.user };
       } catch (err) {
         return { ok: false, error: friendlyNetworkError(err, "Cannot reach the server. Check that the backend is running, then try again.") };
       }

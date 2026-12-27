@@ -5,16 +5,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { loginStyles } from "@/assets/dummyStyles";
 import { useAuth } from "@/context/AuthContext";
+import { homePathForUser } from "@/lib/roles";
 
 const Signup = () => {
   const router = useRouter();
-  const { register, isLoaded, isSignedIn } = useAuth();
+  const { register, isLoaded, isSignedIn, user } = useAuth();
 
   useEffect(() => {
     if (isLoaded && isSignedIn) {
-      router.replace("/app/dashboard");
+      router.replace(homePathForUser(user));
     }
-  }, [isLoaded, isSignedIn, router]);
+  }, [isLoaded, isSignedIn, router, user]);
 
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -37,7 +38,7 @@ const Signup = () => {
     const result = await register(form);
     setSubmitting(false);
     if (result.ok) {
-      router.replace("/app/dashboard");
+      router.replace(homePathForUser(result.user));
     } else {
       setError(result.error || "Registration failed");
     }
