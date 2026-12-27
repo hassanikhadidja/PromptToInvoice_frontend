@@ -27,8 +27,10 @@ const AppShell = ({ children }) => {
   // Check screen size for responsive behavior
   useEffect(() => {
     const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 1024);
-      if (window.innerWidth < 1024) setCollapsed(false);
+      const mobile = window.innerWidth < 1024;
+      setIsMobile(mobile);
+      if (mobile) setCollapsed(false);
+      else setMobileOpen(false);
     };
     checkScreenSize();
     window.addEventListener("resize", checkScreenSize);
@@ -263,8 +265,8 @@ const AppShell = ({ children }) => {
             </div>
           </div>
         </aside>
-        {/* mobile view */}
-        <div className={appShellStyles.mobileOverlay}>
+        {mobileOpen && (
+        <div className={appShellStyles.mobileOverlay} role="dialog" aria-modal="true" aria-label="Navigation menu">
           <div
             className={appShellStyles.mobileBackdrop}
             onClick={() => setMobileOpen(false)}
@@ -278,7 +280,7 @@ const AppShell = ({ children }) => {
                   PromptToInvoice
                 </span>
               </Link>
-              <button onClick={() => setMobileOpen(false)} className={appShellStyles.mobileCloseButton}
+              <button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className={appShellStyles.mobileCloseButton}
               >
                 <svg
                   className={appShellStyles.mobileCloseIcon}
@@ -292,7 +294,6 @@ const AppShell = ({ children }) => {
               </button>
             </div>
 
-            {/* navigations */}
             <nav className={appShellStyles.mobileNav}>
               <Link
                 onClick={() => setMobileOpen(false)}
@@ -340,7 +341,7 @@ const AppShell = ({ children }) => {
               </Link>
             </nav>
             <div className={appShellStyles.mobileLogoutSection}>
-              <button onClick={() => {
+              <button type="button" onClick={() => {
                 setMobileOpen(false);
                 logout();
               }} className={appShellStyles.mobileLogoutButton}
@@ -350,7 +351,7 @@ const AppShell = ({ children }) => {
             </div>
           </div>
         </div>
-        {/* )} */}
+        )}
         {/* Main Content  Navbar*/}
         <div className='flex-1 min-w-0' style={{
           position: "relative",
@@ -362,7 +363,7 @@ const AppShell = ({ children }) => {
           >
             <div className={appShellStyles.headerTopSection}>
               <div className={appShellStyles.headerContent}>
-                <button onClick={() => setMobileOpen(true)} className={appShellStyles.mobileMenuButton}>
+                <button type="button" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} className={appShellStyles.mobileMenuButton}>
                   <svg
                     className={appShellStyles.mobileMenuIcon}
                     viewBox="0 0 24 24"
